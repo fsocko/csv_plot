@@ -1,12 +1,35 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
+from pathlib import Path
+import matplotlib.pyplot as plt
 
 def apply_rolling(df, cols, window):
     if not window: return df
     for c in cols:
         df[c]=df[c].rolling(window).mean()
     return df
+
+def get_series(
+    df,
+    column,
+    rolling=None,
+):
+    """
+    Get a dataframe column with optional transformations.
+    """
+
+    series = df[column]
+
+    if rolling:
+        series = (
+            series
+            .rolling(rolling)
+            .mean()
+        )
+
+    return series
+
 
 def is_datetime_column(df, column):
     return pd.api.types.is_datetime64_any_dtype(
@@ -81,6 +104,29 @@ def configure_plot(
     plt.legend()
 
     plt.tight_layout()
-    
+
+
 def begin_figure():
     plt.figure(figsize=(10, 6))
+
+
+
+def save_plot(output):
+    """
+    Save the current matplotlib figure.
+    """
+
+    output_path = Path(output)
+
+    output_path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    plt.savefig(output_path)
+
+    plt.close()
+
+    print(
+        f"Saved {output_path}"
+    )

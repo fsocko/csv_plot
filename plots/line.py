@@ -2,8 +2,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import plotext as pltx
-from helpers import configure_plot
-from helpers import begin_figure
+from helpers import *
 
 PLOT_NAME = "line"
 
@@ -54,14 +53,7 @@ def run(
 
         for col in y_cols:
 
-            series = df[col]
-
-            if args.rolling:
-                series = (
-                    series
-                    .rolling(args.rolling)
-                    .mean()
-                )
+            series = get_series(df,col,args.rolling,)
 
             plt.plot(
                 df[x],
@@ -82,10 +74,7 @@ def run(
             y_cols,
         )
 
-        plt.savefig(args.output)
-        plt.close()
-
-        print(f"Saved {args.output}")
+        save_plot(args.output)
 
         return
 

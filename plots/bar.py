@@ -1,7 +1,6 @@
 import matplotlib.pyplot as plt
 import plotext as pltx
-from helpers import configure_plot
-from helpers import begin_figure
+from helpers import *
 
 
 PLOT_NAME = "bar"
@@ -48,9 +47,11 @@ def run(
 
         for col in y_cols:
 
+            series = get_series(df,col,)
+            
             plt.bar(
                 df[x],
-                df[col],
+                series,
                 label=col,
                 alpha=0.7,
             )
@@ -65,16 +66,11 @@ def run(
             y_cols,
         )
 
-        plt.savefig(args.output)
-
-        plt.close()
-
-        print(
-            f"Saved {args.output}"
-        )
+        save_plot(args.output)
 
     return
 
+##PLOTEX Terminal output path todo at some other time
     pltx.clear_figure()
 
     for col in y_cols:

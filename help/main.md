@@ -5,7 +5,6 @@ Plugin-based CSV plotting framework.
 ## Core Features
 
 - CSV input
-- Headerless CSV support
 - Automatic date detection
 - Column names or indexes
 - plotext terminal output
@@ -16,6 +15,7 @@ Plugin-based CSV plotting framework.
 
 line
 bar
+scatter
 
 ## Global Options
 

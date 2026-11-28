@@ -8,54 +8,168 @@ Planned Features: line, scatter, xy, bar, hist, barline, corr, matrix, filtering
 # Current Status
 
 ## Working
-### Framework
 
 - Plugin discovery via `plots/__init__.py`
 - Dynamic loading of plot modules
 - Plot-specific help files
-- GNU-style help system
-- `--help`
-- `-h`
-- `--help <plot>`
-- `-h <plot>`
-- `--help-all`
-- `--list-plots`
+- CSV Import / Plot image output
 
-### CSV Import
-
-- CSV loading
-- Name-based column selection
-- Automatic whitespace trimming in column names
-- Debug column listing
-
-
-```bash
-$ py csvplot.py example_csv/sales.csv line     --x date     --y revenue,profit     --output output/revenue_profit.png
-```
-
-### Matplotlib Backend
-
-- Line graph generation
+### Line:
 - Multiple Y-series
-- PNG output
 
-### Plugin Architecture
+### Bar:
+- TODO: Only a single series supported at the moment
 
-Current plugins:
 
-```text
-line
-bar
-```
 
-Help:
+
+## Examples:
 
 ```bash
-py csvplot.py -h line
-py csvplot.py -h bar
+$ py csvplot.py example_csv/sales.csv line --x date --y revenue,profit --output output/revenue_profit.png
 ```
 
----
+
+
+
+# CSV Plot Roadmap
+
+Prioritised feature list for future development.
+
+## Current Feature Set
+
+- [x] Line graph
+- [x] Bar graph
+- [x] Scatter graph
+- [x] Automatic date detection
+- [x] Automatic date formatting
+- [x] PNG export
+- [x] Rolling averages
+- [x] Logarithmic axes
+- [x] Automatic plot titles
+- [x] Automatic axis labels
+- [ ] Plotext terminal output
+
+
+## High Priority
+
+- [ ] Multi-series grouped bars
+  - Display bars side-by-side rather than overlapping
+  - Example:
+    - Revenue
+    - Profit
+    - Cost
+  - Same X-axis category
+
+
+- [ ] Trend line support for scatter plots
+  - Add `--trend`
+  - Show regression line over scatter data
+  - Makes correlation analysis significantly more useful
+
+- [ ] Statistics output
+  - Add `--stats`
+  - Show:
+    - count
+    - mean
+    - median
+    - standard deviation
+    - minimum
+    - maximum
+
+- [ ] Sort by X axis
+  - Add `--sort-x`
+  - Sort data before plotting
+  - Useful for dates and unordered datasets
+
+- [ ] Row filtering
+  - Add simple filtering support
+  - Examples:
+    - `--where "country=Portugal"`
+    - `--where "revenue>1000"`
+  - Avoid creating separate CSVs for simple queries
+
+- [ ] Output row limiting
+  - Add `--limit`
+  - Useful for extremely large CSV files
+
+
+## Medium Priority
+
+- [ ] Group by week
+  - Add `--group-by week`
+  - Aggregate date-based data automatically
+
+- [ ] Group by month
+  - Add `--group-by month`
+  - Useful for business and financial reporting
+
+- [ ] Group by weekday
+  - Add `--group-by weekday`
+  - Useful for activity pattern analysis
+
+
+- [ ] Scatter plot correlation metric
+  - Add `--correlation`
+  - Display Pearson correlation coefficient alongside graph
+
+
+## Lower Priority
+
+- [ ] Box plot plugin
+  - Show:
+    - median
+    - quartiles
+    - outliers
+  - Useful for comparing benchmark runs
+
+
+- [ ] Histogram plot
+  - Display value distributions
+  - Useful for benchmarking, performance analysis, latency measurements, and general CSV exploration
+
+- [ ] Heat map plugin
+  - Useful for:
+    - activity by weekday/hour
+    - system monitoring
+    - request volume analysis
+    - occupancy analysis
+
+- [ ] Area graph plugin
+  - Useful for:
+    - memory usage
+    - disk usage
+    - network traffic
+    - stacked time series
+
+
+## Future Nice-to-Haves
+
+- [ ] Moving average overlays
+  - Plot both raw and smoothed data simultaneously
+
+- [ ] Multiple Y axes
+  - Example:
+    - Revenue on left axis
+    - Customer count on right axis
+
+- [ ] Annotation support
+  - Add labels to significant points
+  - Maximum value
+  - Minimum value
+  - User-specified markers
+
+- [ ] Automatic colour themes
+  - Light theme
+  - Dark theme
+  - High contrast theme
+
+
+
+
+
+
+
 
 ## Broken
 
@@ -134,75 +248,8 @@ Planned:
 --log-xy
 ```
 
-(Current CLI support exists but backend support needs testing.)
-
-### Rendering
-
-Planned:
-
-```text
-matplotlib backend
-TODO: plotext backend
-```
-
-
-# Notes For Tomorrow
-
-## IMPORTANT
-
-Investigate Plotext 6.1 API.
-
-Things discovered:
-
-```python
-import plotext as pltx
-
-type(pltx.figure)
-```
-
-returns:
-
-```python
-plotext._plotter.plot.plot_class
-```
-
-Useful methods:
-
-```python
-pltx.figure.bar
-pltx.figure.hist
-pltx.figure.signal
-pltx.figure.show
-pltx.figure.clear
-```
-
-Suspicion:
-
-```python
-signal()
-```
-
-may be the modern equivalent of:
-
-```python
-plot(x, y)
-```
-
-Need to inspect:
-
-```python
-help(pltx.figure.signal)
-```
-
-and
-
-```python
-import inspect
-
-inspect.signature(
-	    pltx.figure.signal
-)
-```
-
 - Continue development using matplotlib.
 - Treat Plotext backend as experimental until API is understood.
+
+
+
