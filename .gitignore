@@ -3,6 +3,8 @@
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
+plots/__pycache__/
+*.pyc
 *.py[codz]
 *$py.class
 
