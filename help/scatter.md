@@ -14,6 +14,10 @@ csvplot data.csv scatter \
 
 ## Options
 
+--title
+
+ Custom graph title
+
 --x
 
  X axis column
@@ -21,6 +25,11 @@ csvplot data.csv scatter \
 --y
 
  Comma-separated Y columns
+
+--sort-x
+
+ Sort by X axis
+
 
 --log-x
 

@@ -3,6 +3,7 @@ from pathlib import Path
 from datasource import (load_csv, resolve_column)
 from plots import (discover_plugins)
 from datasource import print_columns
+from helpers import *
 
 HELP_DIR = (Path(__file__).parent/ "help")
 
@@ -10,7 +11,7 @@ HELP_DIR = (Path(__file__).parent/ "help")
 def show_main_help():
     helpfile = HELP_DIR / "main.md"
 
-    print(
+    info(
         helpfile.read_text(
             encoding="utf-8"
         )
@@ -20,31 +21,31 @@ def show_plot_help(name):
     helpfile = (HELP_DIR/ f"{name}.md")
 
     if not helpfile.exists():
-        print(f"Unknown plot type: {name}")
-    print()
+        info(f"Unknown plot type: {name}")
+    info()
 
-    print("Available plots:")
+    info("Available plots:")
 
     for plot in discover_plugins():
-        print(f"  {plot}")
+        info(f"  {plot}")
 
-    print(helpfile.read_text(encoding="utf-8"))
+    info(helpfile.read_text(encoding="utf-8"))
 
 
 def show_help_all():
     show_main_help()
-    print()
+    info()
 
     for helpfile in sorted(HELP_DIR.glob("*.md")):
         if helpfile.stem == "main":
             continue
-        print()
+        info()
 
-        print("=" * 60)
-        print(helpfile.stem.upper())
-        print("=" * 60)
-        print()
-        print(helpfile.read_text(encoding="utf-8"))
+        info("=" * 60)
+        info(helpfile.stem.upper())
+        info("=" * 60)
+        info()
+        info(helpfile.read_text(encoding="utf-8"))
 
 def main():
     
@@ -102,6 +103,16 @@ def main():
         "--log-y",
         action="store_true",
     )
+    
+    parser.add_argument(
+        "--sort-x",
+        choices=[
+            "none",
+            "asc",
+            "desc",
+        ],
+        default="none",
+    )
 
     args, remaining = (
         parser.parse_known_args()
@@ -113,7 +124,7 @@ def main():
 
     if args.list_plots:
         for name, mod in plugins.items():
-            print(
+            info(
                 f"{name:10}"
                 f"{mod.DESCRIPTION}"
             )
@@ -130,12 +141,12 @@ def main():
 
     if args.plot not in plugins:
 
-        print(
+        info(
             "Available plots:"
         )
 
         for p in plugins:
-            print(f"  {p}")
+            info(f"  {p}")
 
         return
 

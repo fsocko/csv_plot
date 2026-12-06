@@ -12,6 +12,10 @@ csvplot data.csv line \
 
 ## Options
 
+--title
+
+Custom graph title
+
 --x
     X axis column
 
@@ -26,6 +30,9 @@ csvplot data.csv line \
 
 --log-y
     Logarithmic Y axis
+
+--sort-x
+    Sort by X axis
 
 --output
     Save PNG instead of plotext output

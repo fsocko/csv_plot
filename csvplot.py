@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/c/Users/fsock/AppData/Local/Programs/Python/Python310/python                    
 
 from cli import main
 

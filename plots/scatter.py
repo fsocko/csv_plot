@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import plotext as pltx
 
 from helpers import *
+from plot_styles import *
 
 
 PLOT_NAME = "scatter"
@@ -46,12 +47,15 @@ def run(
 
         begin_figure()
 
-        for col in y_cols:
+        for i, col in enumerate(y_cols):
+
+            style = get_series_style(i,len(y_cols),)
 
             plt.scatter(
                 df[x],
                 df[col],
                 label=col,
+                marker=style["marker"],
             )
 
         if args.log_x:

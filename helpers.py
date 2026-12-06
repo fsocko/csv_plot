@@ -1,8 +1,11 @@
+import sys
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 from pathlib import Path
 import matplotlib.pyplot as plt
+from plot_styles import *
+
 
 def apply_rolling(df, cols, window):
     if not window: return df
@@ -101,20 +104,67 @@ def configure_plot(
         alpha=0.3,
     )
 
-    plt.legend()
-
-    plt.tight_layout()
+    configure_legend()
+    finish_layout()
 
 
 def begin_figure():
     plt.figure(figsize=(10, 6))
 
 
+def sort_dataframe(
+    df,
+    column,
+    order,
+):
+    """
+    Sort dataframe by a column.
+    """
+
+    if order == "none":
+        return df
+
+    return df.sort_values(
+        column,
+        ascending=(order == "asc"),
+    )
+
+def configure_legend():
+    """
+    Position legend outside plotting area.
+    """
+
+    ax = plt.gca()
+
+    ax.legend(
+        loc="upper left",
+        bbox_to_anchor=(1.02, 1.0),
+        borderaxespad=0,
+    )
+
+
+def finish_layout():
+    """
+    Final layout adjustments.
+    """
+
+    plt.tight_layout(
+        rect=(0, 0, 0.85, 1)
+    )
+    
+    
+
+def info(*args, **kwargs):
+    """
+    Human-readable status messages - send human output to system.err, send output path to stdout
+    """
+    print(
+        *args,
+        file=sys.stderr,
+        **kwargs,
+    )
 
 def save_plot(output):
-    """
-    Save the current matplotlib figure.
-    """
 
     output_path = Path(output)
 
@@ -123,10 +173,11 @@ def save_plot(output):
         exist_ok=True,
     )
 
-    plt.savefig(output_path)
+    plt.savefig(
+    output_path,
+    bbox_inches="tight",
+    )   
 
     plt.close()
 
-    print(
-        f"Saved {output_path}"
-    )
+    print(output_path.resolve())

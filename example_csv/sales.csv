@@ -1,11 +1,10 @@
-date      , revenue, profit
-2026-01-01, 1000   , 200
-2026-01-02, 1050   , 210
-2026-01-03, 1150   , 260
-2026-01-04, 1200   , 280
-2026-01-05, 1400   , 350
-2026-01-06, 1500   , 370
-2026-01-07, 1700   , 420
-2026-01-08, 1600   , 390
-2026-01-09, 1800   , 450
-2026-01-10, 1950   , 500
+month,department,revenue
+Jan,Sales,100
+Jan,Engineering,80
+Jan,Support,60
+Feb,Sales,120
+Feb,Engineering,85
+Feb,Support,70
+Mar,Sales,110
+Mar,Engineering,90
+Mar,Support,65

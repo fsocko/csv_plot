@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import matplotlib.pyplot as plt
 import plotext as pltx
 from helpers import *
@@ -41,6 +39,8 @@ def run(
         df,
         args.x,
     )
+    
+    df = sort_dataframe(df,x,args.sort_x,)
 
     y_cols = [
         resolve_column(df, y)
@@ -51,14 +51,18 @@ def run(
 
         begin_figure();
 
-        for col in y_cols:
+        for i, col in enumerate(y_cols):
 
             series = get_series(df,col,args.rolling,)
-
+            
+            style = get_series_style(i,len(y_cols),)
+            
             plt.plot(
                 df[x],
                 series,
                 label=col,
+                linestyle=style["linestyle"],
+                marker=style["marker"],
             )
 
         if args.log_x:

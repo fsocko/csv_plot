@@ -18,7 +18,13 @@ Planned Features: line, scatter, xy, bar, hist, barline, corr, matrix, filtering
 - Multiple Y-series
 
 ### Bar:
-- TODO: Only a single series supported at the moment
+Single and grouped series.
+
+Grouped bars:
+
+csvplot.py example_csv/grouped.csv bar     --x month     --y revenue
+   --group department     --output output/grouped_styles.png
+
 
 
 
@@ -30,6 +36,13 @@ $ py csvplot.py example_csv/sales.csv line --x date --y revenue,profit --output 
 ```
 
 
+
+### Command substitution to chafa:
+
+```
+$ chafa "$(csvplot.py example_csv/grouped.csv bar     --x month     --y revenue
+   --group department     --output output/grouped_styles.png)"
+```
 
 
 # CSV Plot Roadmap

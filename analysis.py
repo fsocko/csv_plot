@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-
+from helpers import *
 
 def apply_rolling_average(
     df: pd.DataFrame,
@@ -63,7 +63,7 @@ def print_correlations(
     y_cols: list[str],
 ):
 
-    print()
+    info()
 
     for y_col in y_cols:
 
@@ -72,10 +72,10 @@ def print_correlations(
             df[y_col],
         )
 
-        print(
+        info(
             f"{y_col:20}"
             f" Pearson r = "
             f"{r: .3f}"
         )
 
-    print()
+    info()
