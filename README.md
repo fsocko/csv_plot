@@ -26,6 +26,9 @@ csvplot.py example_csv/grouped.csv bar     --x month     --y revenue
    --group department     --output output/grouped_styles.png
 
 
+### Histogram
+
+Histogram with bins.
 
 
 
@@ -66,19 +69,22 @@ Prioritised feature list for future development.
 
 ## High Priority
 
-- [ ] Multi-series grouped bars
-  - Display bars side-by-side rather than overlapping
-  - Example:
-    - Revenue
-    - Profit
-    - Cost
-  - Same X-axis category
-
 
 - [ ] Trend line support for scatter plots
   - Add `--trend`
   - Show regression line over scatter data
   - Makes correlation analysis significantly more useful
+
+- [ ] Input row limiting
+  - Add `--limit`
+  - Useful for extremely large CSV files
+
+  Something like: 
+
+      pd.read_csv(
+            filename,
+          nrows=args.limit,
+      )
 
 - [ ] Statistics output
   - Add `--stats`
@@ -90,7 +96,15 @@ Prioritised feature list for future development.
     - minimum
     - maximum
 
-- [ ] Sort by X axis
+- [X] Multi-series grouped bars
+  - Display bars side-by-side rather than overlapping
+  - Example:
+    - Revenue
+    - Profit
+    - Cost
+  - Same X-axis category
+
+- [X] Sort by X axis
   - Add `--sort-x`
   - Sort data before plotting
   - Useful for dates and unordered datasets
@@ -102,9 +116,6 @@ Prioritised feature list for future development.
     - `--where "revenue>1000"`
   - Avoid creating separate CSVs for simple queries
 
-- [ ] Output row limiting
-  - Add `--limit`
-  - Useful for extremely large CSV files
 
 
 ## Medium Priority
@@ -136,11 +147,6 @@ Prioritised feature list for future development.
     - outliers
   - Useful for comparing benchmark runs
 
-
-- [ ] Histogram plot
-  - Display value distributions
-  - Useful for benchmarking, performance analysis, latency measurements, and general CSV exploration
-
 - [ ] Heat map plugin
   - Useful for:
     - activity by weekday/hour
@@ -154,6 +160,11 @@ Prioritised feature list for future development.
     - disk usage
     - network traffic
     - stacked time series
+
+
+- [X] Histogram plot
+  - Display value distributions
+  - Useful for benchmarking, performance analysis, latency measurements, and general CSV exploration
 
 
 ## Future Nice-to-Haves
@@ -172,10 +183,11 @@ Prioritised feature list for future development.
   - Minimum value
   - User-specified markers
 
-- [ ] Automatic colour themes
+- [ ] Automatic colour themes / Styles
   - Light theme
   - Dark theme
   - High contrast theme
+  - Styles exist but could use polish
 
 
 
@@ -226,7 +238,6 @@ xy
 barline
 hist
 corr
-matrix
 heatmap
 ```
 
@@ -249,16 +260,6 @@ Examples:
 --filter "rpm > 2200"
 
 --filter "altitude > 5000"
-```
-
-### Axis Options
-
-Planned:
-
-```text
---log-x
---log-y
---log-xy
 ```
 
 - Continue development using matplotlib.
